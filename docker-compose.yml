@@ -1,20 +1,21 @@
 services:
-  postgres:
-    image: postgres:16-alpine
-    container_name: mentorflow-postgres
+  mysql:
+    image: mysql:8.0
+    container_name: mentorflow-mysql
     environment:
-      POSTGRES_DB: ${DB_NAME:-mentorflow}
-      POSTGRES_USER: ${DB_USER:-mentorflow}
-      POSTGRES_PASSWORD: ${DB_PASSWORD:-mentorflow_pass}
+      MYSQL_DATABASE: ${DB_NAME:-mentorflow}
+      MYSQL_USER: ${DB_USER:-mentorflow}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-mentorflow_pass}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-mentorflow_root}
     ports:
-      - "${DB_PORT:-5432}:5432"
+      - "${DB_PORT:-3306}:3306"
     volumes:
-      - mentorflow_pgdata:/var/lib/postgresql/data
+      - mentorflow_mysqldata:/var/lib/mysql
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-mentorflow} -d ${DB_NAME:-mentorflow}"]
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${DB_ROOT_PASSWORD:-mentorflow_root}"]
       interval: 5s
       timeout: 5s
       retries: 10
 
 volumes:
-  mentorflow_pgdata:
+  mentorflow_mysqldata:

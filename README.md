@@ -5,18 +5,18 @@ A 1-on-1 Mentor–Student live coding platform with a shared Monaco editor, WebR
 ## Tech Stack
 - **Frontend:** Next.js (App Router, TypeScript), Tailwind CSS, `@monaco-editor/react`, `@stomp/stompjs` + `sockjs-client`, `lucide-react`
 - **Backend:** Spring Boot 3.4, Java 17+, Spring Web, Spring Security (JWT), Spring WebSocket (STOMP), Spring Data JPA
-- **Database:** PostgreSQL 16
+- **Database:** MySQL 8.0
 
 ---
 
 ## Local Setup
 
-### 1. Start PostgreSQL
+### 1. Start MySQL
 From the project root:
 ```bash
 docker compose up -d
 ```
-This starts PostgreSQL on `localhost:5432` with database `mentorflow`, user `mentorflow`, password `mentorflow_pass`.
+This starts MySQL on `localhost:3306` with database `mentorflow`, user `mentorflow`, password `mentorflow_pass`.
 
 ### 2. Run the Spring Boot Backend
 ```bash
@@ -45,7 +45,7 @@ Open `http://localhost:3000` in your browser.
    - On the Mentor's `/dashboard`, click **Create Session**, enter a title, and copy the room code or invite link.
    - On the Student's `/dashboard`, paste the room code or invite link into **Join** (or open `/session/<ROOM_CODE>` directly).
 3. **Collaborate in `/session/[roomCode]`:**
-   - **Code Editor:** Type in either browser—changes sync in real time (~150ms debounce) without jumping the other user's cursor, and the latest snapshot is saved in PostgreSQL (`code_snapshots`). Click **Run** to execute JavaScript in the browser output console.
+   - **Code Editor:** Type in either browser—changes sync in real time (~150ms debounce) without jumping the other user's cursor, and the latest snapshot is saved in MySQL (`code_snapshots`). Click **Run** to execute JavaScript in the browser output console.
    - **Chat:** Send text or toggle **Send as Code** to share formatted snippets. Join and end events appear automatically as `SYSTEM` notices.
    - **Video Call:** Click **Join Video Call** in both windows to establish a peer-to-peer WebRTC connection over STOMP signaling (`stun:stun.l.google.com:19302`), with mic mute, camera toggle, and screen sharing.
 
