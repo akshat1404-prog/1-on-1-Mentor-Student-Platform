@@ -3,6 +3,8 @@ package com.mentorflow.model;
 import jakarta.persistence.*;
 import java.time.Instant;
 import java.util.UUID;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 @Entity
 @Table(name = "code_snapshots")
@@ -10,6 +12,8 @@ public class CodeSnapshot {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
+    @JdbcTypeCode(SqlTypes.VARCHAR)
+    @Column(length = 36)
     private UUID id;
 
     @OneToOne(fetch = FetchType.LAZY, optional = false)
@@ -22,7 +26,8 @@ public class CodeSnapshot {
     @Column(nullable = false, columnDefinition = "TEXT")
     private String content;
 
-    @Column(name = "updated_by")
+    @JdbcTypeCode(SqlTypes.VARCHAR)
+    @Column(name = "updated_by", length = 36)
     private UUID updatedBy;
 
     @Column(name = "updated_at", nullable = false)

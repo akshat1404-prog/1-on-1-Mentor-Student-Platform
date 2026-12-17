@@ -3,6 +3,8 @@ package com.mentorflow.model;
 import jakarta.persistence.*;
 import java.time.Instant;
 import java.util.UUID;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 @Entity
 @Table(name = "messages")
@@ -10,13 +12,16 @@ public class Message {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
+    @JdbcTypeCode(SqlTypes.VARCHAR)
+    @Column(length = 36)
     private UUID id;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "session_id", nullable = false)
     private Session session;
 
-    @Column(name = "sender_id")
+    @JdbcTypeCode(SqlTypes.VARCHAR)
+    @Column(name = "sender_id", length = 36)
     private UUID senderId;
 
     @Column(name = "sender_name", nullable = false, length = 120)

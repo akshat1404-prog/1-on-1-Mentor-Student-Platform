@@ -14,7 +14,8 @@ public interface SessionRepository extends JpaRepository<Session, UUID> {
     @EntityGraph(attributePaths = {"mentor", "student"})
     Optional<Session> findByRoomCodeIgnoreCase(String roomCode);
 
-    boolean existsByRoomCodeIgnoreCase(String roomCode);
+    @Query("SELECT COUNT(s) > 0 FROM Session s WHERE LOWER(s.roomCode) = LOWER(:roomCode)")
+    boolean existsByRoomCodeIgnoreCase(@Param("roomCode") String roomCode);
 
     @EntityGraph(attributePaths = {"mentor", "student"})
     @Query("SELECT s FROM Session s WHERE s.mentor.id = :userId OR s.student.id = :userId ORDER BY s.createdAt DESC")
