@@ -37,7 +37,7 @@ export default function RegisterPage() {
       <div className="w-full max-w-md rounded-2xl border border-zinc-800 bg-zinc-900/70 p-8 shadow-xl">
         <div className="mb-6">
           <Link href="/" className="text-sm font-semibold text-indigo-400">
-            1on1 Mentor Student Platform
+            MentorFlow
           </Link>
           <h1 className="mt-2 text-2xl font-bold text-white">Create account</h1>
           <p className="mt-1 text-sm text-zinc-400">

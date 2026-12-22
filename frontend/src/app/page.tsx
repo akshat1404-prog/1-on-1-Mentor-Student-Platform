@@ -8,9 +8,9 @@ export default function HomePage() {
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <Link href="/" className="flex items-center gap-2 font-semibold text-lg">
             <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-white font-bold">
-              1
+              M
             </span>
-            <span>1on1 Mentor Student Platform</span>
+            <span>MentorFlow</span>
           </Link>
 
           <div className="flex items-center gap-3">
