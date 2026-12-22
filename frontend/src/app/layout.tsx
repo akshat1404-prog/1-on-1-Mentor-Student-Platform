@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "MentorFlow — 1-on-1 Live Coding & Mentoring",
+  title: "1on1 Mentor Student Platform — Live Coding & Mentoring",
   description:
     "Real-time collaborative code editor, WebRTC video calling, and session chat for 1-on-1 mentor-student sessions.",
 };

@@ -144,7 +144,7 @@ export default function DashboardPage() {
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <div className="flex items-center gap-3">
             <Link href="/" className="font-semibold text-lg text-white">
-              MentorFlow
+              1on1 Mentor Student Platform
             </Link>
             <span className="rounded-full border border-indigo-500/30 bg-indigo-500/10 px-2.5 py-0.5 text-xs font-medium text-indigo-300">
               {user.role}
